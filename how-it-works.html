@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — Passage</title>
+<link rel="stylesheet" href="passage.css">
+<style>
+.process-section { background: var(--parchment); }
+.process-full { margin-top: 4rem; }
+.proc-row { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 3rem; align-items: start; padding: 3.5rem 0; border-bottom: 0.5px solid var(--parchment-dark); }
+.proc-row:last-child { border-bottom: none; }
+.proc-num { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; color: var(--cedar); opacity: 0.15; line-height: 1; }
+.proc-main h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--cedar); font-weight: 400; margin-bottom: 1rem; }
+.proc-main p { font-size: 13px; color: var(--text-muted); line-height: 1.9; }
+.proc-detail { }
+.proc-detail-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cedar-light); margin-bottom: 1rem; display: block; }
+.proc-items { list-style: none; }
+.proc-items li { font-size: 12px; color: var(--text-muted); padding: 0.6rem 0; border-bottom: 0.5px solid var(--parchment-dark); display: flex; align-items: center; gap: 10px; }
+.proc-items li:last-child { border-bottom: none; }
+.proc-items li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--cedar-light); flex-shrink: 0; }
+.proc-time { display: inline-block; margin-top: 1.5rem; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cedar-light); border: 0.5px solid var(--cedar-pale); padding: 5px 14px; }
+
+.services-detail { background: var(--parchment-dark); }
+.svc-full-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.svc-full { background: var(--parchment-dark); padding: 2.5rem; transition: background 0.3s; }
+.svc-full:hover { background: var(--cedar-faint); }
+.svc-full-num { font-size: 10px; letter-spacing: 0.1em; color: var(--cedar-light); margin-bottom: 1.5rem; display: block; }
+.svc-full-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--cedar); margin-bottom: 1rem; font-weight: 400; }
+.svc-full-desc { font-size: 13px; color: var(--text-muted); line-height: 1.9; margin-bottom: 1.5rem; }
+.svc-full-items { list-style: none; }
+.svc-full-items li { font-size: 12px; color: var(--text-muted); padding: 0.5rem 0; border-bottom: 0.5px solid var(--parchment-deep); display: flex; align-items: center; gap: 10px; }
+.svc-full-items li:last-child { border-bottom: none; }
+.svc-full-items li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--cedar-light); flex-shrink: 0; }
+
+.promise-section { background: var(--cedar); }
+.promise-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 0.5px solid rgba(200,230,220,0.15); margin-top: 3.5rem; }
+.promise { padding: 2.5rem 2rem; border-right: 0.5px solid rgba(200,230,220,0.12); }
+.promise:last-child { border-right: none; }
+.promise-icon { margin-bottom: 1.5rem; }
+.promise-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--parchment); margin-bottom: 0.75rem; font-weight: 400; }
+.promise-desc { font-size: 12px; color: var(--cedar-pale); opacity: 0.55; line-height: 1.9; }
+
+.pricing-section { background: var(--parchment); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.price-card { background: var(--parchment); padding: 2.5rem 2rem; }
+.price-card.featured { background: var(--cedar); }
+.price-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cedar-light); margin-bottom: 1rem; display: block; }
+.price-card.featured .price-tag { color: var(--cedar-pale); opacity: 0.6; }
+.price-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--cedar); margin-bottom: 0.5rem; font-weight: 400; }
+.price-card.featured .price-name { color: var(--parchment); }
+.price-from { font-size: 12px; color: var(--text-muted); margin-bottom: 2rem; }
+.price-card.featured .price-from { color: var(--cedar-pale); opacity: 0.55; }
+.price-items { list-style: none; }
+.price-items li { font-size: 12px; color: var(--text-muted); padding: 0.6rem 0; border-bottom: 0.5px solid var(--parchment-dark); display: flex; align-items: center; gap: 10px; }
+.price-card.featured .price-items li { color: var(--cedar-pale); border-bottom-color: rgba(200,230,220,0.15); opacity: 0.7; }
+.price-items li:last-child { border-bottom: none; }
+.price-items li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--cedar-light); flex-shrink: 0; }
+.price-card.featured .price-items li::before { background: var(--cedar-pale); }
+.price-cta { margin-top: 2rem; display: block; text-align: center; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="index.html">
+    <svg width="20" height="20" viewBox="0 0 56 56" fill="none">
+      <path class="np" d="M8 48 L28 8 L48 48" stroke="#F5F0E8" stroke-width="1.4" fill="none"/>
+      <path class="na" d="M16 34 L40 34" stroke="#C8E6DC" stroke-width="2.5"/>
+      <circle class="nd" cx="28" cy="8" r="3" fill="#C8E6DC"/>
+    </svg>
+    <span class="nav-wm">Passage</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="how-it-works.html" class="active">How it works</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta">Plan your trip</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-pattern"><svg width="100%" height="100%" viewBox="0 0 900 500"><defs><pattern id="zp" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="70" height="70" fill="none" stroke="#F5F0E8" stroke-width="0.35"/><rect x="17" y="17" width="36" height="36" fill="none" stroke="#F5F0E8" stroke-width="0.35" transform="rotate(45 35 35)"/></pattern></defs><rect width="900" height="500" fill="url(#zp)"/></svg></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">The process</p>
+    <h1 class="page-title">Simple by<br><em>design.</em></h1>
+    <p class="page-sub">Three steps. One contact. No complexity on your end. We exist to remove every obstacle between you and an extraordinary experience in Morocco.</p>
+  </div>
+</div>
+
+<section class="process-section reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">The journey</p><h2 class="sec-title">From first message<br><em>to last memory.</em></h2></div>
+    <p class="sec-intro">Here's exactly what happens when you reach out to Passage.</p>
+  </div>
+  <div class="process-full">
+    <div class="proc-row reveal">
+      <div class="proc-num">01</div>
+      <div class="proc-main">
+        <h3>Tell us your vision</h3>
+        <p>A WhatsApp message or email. Tell us your dates, how you like to travel, what excites you about Morocco, and what you want to avoid. No forms, no dropdowns, no algorithm. A real human reads your message within 4 hours.</p>
+        <span class="proc-time">Day one · Response within 4h</span>
+      </div>
+      <div class="proc-detail">
+        <span class="proc-detail-label">What to tell us</span>
+        <ul class="proc-items">
+          <li>Your travel dates</li>
+          <li>Who you're travelling with</li>
+          <li>Your style (adventurous vs comfortable)</li>
+          <li>Your must-haves and deal-breakers</li>
+          <li>Your budget range (optional)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proc-row reveal">
+      <div class="proc-num">02</div>
+      <div class="proc-main">
+        <h3>We build your itinerary</h3>
+        <p>Within 48 hours, you receive a fully bespoke itinerary — accommodations we've personally vetted, guides we've worked with for years, transfers arranged, curated stops included. Everything is adjustable. We revise until it's exactly right.</p>
+        <span class="proc-time">Within 48h · Unlimited revisions</span>
+      </div>
+      <div class="proc-detail">
+        <span class="proc-detail-label">What we build</span>
+        <ul class="proc-items">
+          <li>Day-by-day itinerary</li>
+          <li>Accommodation recommendations (hand-selected)</li>
+          <li>Private guide assignments</li>
+          <li>All transfers arranged</li>
+          <li>Curated stops and experiences</li>
+          <li>Restaurant pre-reservations</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proc-row reveal">
+      <div class="proc-num">03</div>
+      <div class="proc-main">
+        <h3>We confirm everything</h3>
+        <p>Once you approve the itinerary, we handle every booking, every confirmation, every coordination with hotels, guides, and drivers. You receive a clean, simple travel document with everything in one place — and a direct WhatsApp line to us throughout your trip.</p>
+        <span class="proc-time">Pre-departure · Everything confirmed</span>
+      </div>
+      <div class="proc-detail">
+        <span class="proc-detail-label">What you receive</span>
+        <ul class="proc-items">
+          <li>Complete confirmed itinerary PDF</li>
+          <li>All booking confirmations</li>
+          <li>Driver and guide contact details</li>
+          <li>Emergency contact — 24/7 WhatsApp line</li>
+          <li>Pre-departure briefing call (optional)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proc-row reveal">
+      <div class="proc-num">04</div>
+      <div class="proc-main">
+        <h3>Arrive & discover</h3>
+        <p>Your driver is waiting at arrivals, holding a sign with your name. From that moment, you don't think about logistics again. Your only job is to be completely present in Morocco.</p>
+        <span class="proc-time">Your journey · We're always available</span>
+      </div>
+      <div class="proc-detail">
+        <span class="proc-detail-label">During your trip</span>
+        <ul class="proc-items">
+          <li>24/7 WhatsApp support</li>
+          <li>Real-time problem resolution</li>
+          <li>Last-minute additions welcomed</li>
+          <li>Post-trip feedback welcome</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-detail reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Our services</p><h2 class="sec-title">Everything,<br><em>included.</em></h2></div>
+    <p class="sec-intro">We don't do half-measures. If we're involved, it's fully handled.</p>
+  </div>
+  <div class="svc-full-grid">
+    <div class="svc-full reveal rd1">
+      <span class="svc-full-num">01 — Experiences</span>
+      <h3 class="svc-full-title">Private guides & experiences</h3>
+      <p class="svc-full-desc">Our guides aren't tour guides. They're historians, cooks, craftspeople, and storytellers who happen to guide. Every guide is personally selected and regularly reviewed by our team.</p>
+      <ul class="svc-full-items">
+        <li>Medina walks and hidden quarters</li>
+        <li>Culinary experiences and market tours</li>
+        <li>Historical and architectural deep-dives</li>
+        <li>Atlas Mountain treks and village visits</li>
+        <li>Photography-focused itineraries</li>
+      </ul>
+    </div>
+    <div class="svc-full reveal rd2">
+      <span class="svc-full-num">02 — Accommodation</span>
+      <h3 class="svc-full-title">Riads & curated stays</h3>
+      <p class="svc-full-desc">We've stayed in every property we recommend. Our selection ranges from intimate 3-room riads to restored palaces — all chosen for character, authenticity, and the quality of their hospitality.</p>
+      <ul class="svc-full-items">
+        <li>Hand-selected riads and boutique hotels</li>
+        <li>Sahara desert camps (private)</li>
+        <li>Mountain guesthouses</li>
+        <li>Coastal retreats</li>
+        <li>Early access booking for exclusive properties</li>
+      </ul>
+    </div>
+    <div class="svc-full reveal rd1">
+      <span class="svc-full-num">03 — Transport</span>
+      <h3 class="svc-full-title">Private transfers</h3>
+      <p class="svc-full-desc">From airport pickup to cross-country drives, all transport is private — never shared. Our drivers are professional, multilingual, and know every shortcut, scenic detour, and roadside argan co-op worth stopping at.</p>
+      <ul class="svc-full-items">
+        <li>Airport pickups and drop-offs</li>
+        <li>City-to-city transfers</li>
+        <li>Atlas Mountain drives</li>
+        <li>Sahara expeditions (4x4)</li>
+        <li>Full-day driver hire</li>
+      </ul>
+    </div>
+    <div class="svc-full reveal rd2">
+      <span class="svc-full-num">04 — Concierge</span>
+      <h3 class="svc-full-title">Full concierge</h3>
+      <p class="svc-full-desc">One message handles everything. Restaurant reservations, hammam bookings, souvenirs, surprises, last-minute changes, and anything else that comes up. We are your single point of contact, always on, always responsive.</p>
+      <ul class="svc-full-items">
+        <li>Restaurant pre-reservations</li>
+        <li>Hammam and spa bookings</li>
+        <li>Shopping and souk guidance</li>
+        <li>Special occasion planning</li>
+        <li>24/7 on-trip support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="promise-section reveal">
+  <div class="sec-header" style="border-bottom-color:rgba(200,230,220,0.15);">
+    <div><p class="eyebrow" style="color:var(--cedar-pale);opacity:0.6;">Our promise</p><h2 class="sec-title" style="color:var(--parchment);">What you can<br><em>always count on.</em></h2></div>
+    <p class="sec-intro" style="color:var(--cedar-pale);opacity:0.5;">Non-negotiables. Every single trip.</p>
+  </div>
+  <div class="promise-grid">
+    <div class="promise reveal rd1">
+      <div class="promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L12 22M2 12L22 12" stroke="#C8E6DC" stroke-width="0.75" stroke-linecap="round"/><circle cx="12" cy="12" r="10" stroke="#C8E6DC" stroke-width="0.75"/></svg></div>
+      <h3 class="promise-title">100% private</h3>
+      <p class="promise-desc">Every experience, every transfer, every guide — exclusively yours. We never combine groups. Not even once.</p>
+    </div>
+    <div class="promise reveal rd2">
+      <div class="promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="#C8E6DC" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 class="promise-title">Personally vetted</h3>
+      <p class="promise-desc">Every accommodation, guide, and driver has been personally reviewed by someone on our team. No exceptions.</p>
+    </div>
+    <div class="promise reveal rd3">
+      <div class="promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22C12 22 3 16 3 9a9 9 0 0 1 18 0c0 7-9 13-9 13z" stroke="#C8E6DC" stroke-width="0.75"/></svg></div>
+      <h3 class="promise-title">Always available</h3>
+      <p class="promise-desc">While you're in Morocco, we're on call. 24/7 WhatsApp support — real people, real responses, real solutions.</p>
+    </div>
+    <div class="promise reveal rd1">
+      <div class="promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="1" stroke="#C8E6DC" stroke-width="0.75"/><path d="M7 12h10M7 8h10M7 16h6" stroke="#C8E6DC" stroke-width="0.75" stroke-linecap="round"/></svg></div>
+      <h3 class="promise-title">Transparent pricing</h3>
+      <p class="promise-desc">No hidden fees. No mystery surcharges. You know exactly what you're paying for before you confirm anything.</p>
+    </div>
+    <div class="promise reveal rd2">
+      <div class="promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 9 9" stroke="#C8E6DC" stroke-width="0.75" stroke-linecap="round"/><path d="M3 12a9 9 0 0 0 9 9 9 9 0 0 0 9-9" stroke="#C8E6DC" stroke-width="0.75" stroke-linecap="round" stroke-dasharray="2 3"/></svg></div>
+      <h3 class="promise-title">Free cancellation</h3>
+      <p class="promise-desc">Cancel up to 48 hours before your first service, with no penalty. Travel plans change. We get it.</p>
+    </div>
+    <div class="promise reveal rd3">
+      <div class="promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z" stroke="#C8E6DC" stroke-width="0.75" stroke-linejoin="round"/></svg></div>
+      <h3 class="promise-title">No upselling</h3>
+      <p class="promise-desc">We recommend what's right for you. Not what earns us the highest commission. Our guides don't take you to their cousin's shop.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Pricing</p><h2 class="sec-title">Built around<br><em>your trip.</em></h2></div>
+    <p class="sec-intro">Every Passage experience is priced around your specific needs. These are indicative starting points.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal rd1">
+      <span class="price-tag">Short escape</span>
+      <div class="price-name">City Passage</div>
+      <div class="price-from">From €450 / person · 3–4 days</div>
+      <ul class="price-items">
+        <li>Private city guide (2 days)</li>
+        <li>1–2 curated riad nights</li>
+        <li>Airport transfers</li>
+        <li>Restaurant pre-bookings</li>
+        <li>24/7 WhatsApp support</li>
+      </ul>
+      <a href="book.html" class="btn-outline-cedar price-cta">Plan this trip</a>
+    </div>
+    <div class="price-card featured reveal rd2">
+      <span class="price-tag">Most popular</span>
+      <div class="price-name" style="color:var(--parchment);">Full Passage</div>
+      <div class="price-from" style="color:var(--cedar-pale);opacity:0.55;">From €950 / person · 7–10 days</div>
+      <ul class="price-items">
+        <li>Multi-city private itinerary</li>
+        <li>All transfers & 4x4 where needed</li>
+        <li>4–7 vetted riad nights</li>
+        <li>Private guides at every stop</li>
+        <li>All curated stops arranged</li>
+        <li>Full concierge throughout</li>
+        <li>24/7 on-trip support</li>
+      </ul>
+      <a href="book.html" class="btn-parchment price-cta">Plan this trip</a>
+    </div>
+    <div class="price-card reveal rd3">
+      <span class="price-tag">Deep Morocco</span>
+      <div class="price-name">Sahara Passage</div>
+      <div class="price-from">From €1,400 / person · 10–14 days</div>
+      <ul class="price-items">
+        <li>Full south + Sahara route</li>
+        <li>Private 4x4 expeditions</li>
+        <li>Private desert camp nights</li>
+        <li>Specialised Sahara guides</li>
+        <li>All meals in-camp included</li>
+        <li>Drâa Valley & Dades included</li>
+        <li>Fully bespoke, no template</li>
+      </ul>
+      <a href="book.html" class="btn-outline-cedar price-cta">Plan this trip</a>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <div class="cta-band-bg"><svg width="100%" height="100%" viewBox="0 0 800 500"><defs><pattern id="cp" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 0L70 35L35 70L0 35Z" fill="none" stroke="#F5F0E8" stroke-width="0.3"/></pattern></defs><rect width="800" height="500" fill="url(#cp)"/></svg></div>
+  <div class="cta-band-inner">
+    <h2>Ready to start<br><em>planning?</em></h2>
+    <p>Tell us your dates. We'll take it from there.</p>
+    <div class="cta-band-btns">
+      <a href="book.html" class="btn-cedar" style="background:var(--cedar-light);">Start planning</a>
+      <a href="contact.html" class="btn-outline-parchment">Ask a question first</a>
+    </div>
+    <p class="cancel-note">Free cancellation · No upfront payment · Response within 4h</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name">Passage</span><p>Curated Morocco travel for those who want the real thing. Private, precise, unforgettable.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="destinations.html">Marrakech</a><a href="destinations.html">Fès</a><a href="destinations.html">Sahara</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="about.html">Our guides</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@passage.ma">hello@passage.ma</a><a href="contact.html">WhatsApp</a><a href="contact.html">Instagram</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Passage. All rights reserved.</p><p>passage.ma</p></div>
+</footer>
+<script src="passage.js"></script>
+</body>
+</html>

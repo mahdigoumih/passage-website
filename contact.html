@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Passage</title>
+<link rel="stylesheet" href="passage.css">
+<style>
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; }
+.contact-left { background: var(--parchment); padding: 9rem 4rem 6rem; }
+.contact-right { background: var(--cedar-deep); padding: 9rem 4rem 6rem; position: relative; overflow: hidden; }
+.contact-right-pattern { position: absolute; inset: 0; opacity: 0.06; }
+.contact-right-overlay { position: absolute; inset: 0; background: linear-gradient(160deg,rgba(10,35,24,0.6),transparent); }
+.contact-right-content { position: relative; z-index: 2; }
+
+.channel-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1px; background: var(--parchment-dark); }
+.channel { background: var(--parchment); padding: 1.75rem 2rem; display: flex; align-items: center; gap: 1.5rem; text-decoration: none; transition: background 0.25s; cursor: pointer; }
+.channel:hover { background: var(--cedar-faint); }
+.channel-icon { width: 44px; height: 44px; background: var(--cedar-faint); border: 0.5px solid var(--cedar-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.channel-info { flex: 1; }
+.channel-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--cedar); font-weight: 400; display: block; margin-bottom: 3px; }
+.channel-detail { font-size: 12px; color: var(--text-muted); }
+.channel-arrow { font-size: 16px; color: var(--cedar-light); transition: transform 0.2s; }
+.channel:hover .channel-arrow { transform: translateX(4px); }
+
+.contact-form { margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem; }
+.cf-group { display: flex; flex-direction: column; gap: 6px; }
+.cf-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cedar-pale); opacity: 0.55; }
+.cf-input, .cf-textarea, .cf-select {
+  background: rgba(200,230,220,0.06); border: 0.5px solid rgba(200,230,220,0.15);
+  color: var(--parchment); font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 300;
+  padding: 11px 14px; outline: none; transition: border-color 0.2s; appearance: none;
+}
+.cf-input::placeholder, .cf-textarea::placeholder { color: rgba(200,230,220,0.2); }
+.cf-input:focus, .cf-textarea:focus, .cf-select:focus { border-color: var(--cedar-light); }
+.cf-textarea { resize: vertical; min-height: 120px; }
+.cf-select option { background: var(--cedar-deep); color: var(--parchment); }
+.cf-submit { background: var(--cedar-light); color: var(--parchment); border: none; padding: 14px; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 0.5rem; }
+.cf-submit:hover { background: var(--cedar-mid); }
+
+.office-info { margin-top: 3rem; border-top: 0.5px solid rgba(200,230,220,0.1); padding-top: 2rem; }
+.office-row { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: flex-start; }
+.office-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--cedar-light); flex-shrink: 0; margin-top: 6px; }
+.office-text { font-size: 12px; color: rgba(200,230,220,0.45); line-height: 1.7; }
+.office-text strong { color: rgba(200,230,220,0.7); font-weight: 400; }
+
+.response-band { background: var(--cedar); padding: 3.5rem 3rem; }
+.response-inner { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 0.5px solid rgba(200,230,220,0.15); }
+.resp-item { padding: 2rem; border-right: 0.5px solid rgba(200,230,220,0.12); text-align: center; }
+.resp-item:last-child { border-right: none; }
+.resp-n { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--parchment); display: block; margin-bottom: 4px; }
+.resp-l { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cedar-pale); opacity: 0.45; }
+
+.faq-contact { background: var(--parchment-dark); }
+.faq-list { margin-top: 3rem; border: 0.5px solid var(--parchment-deep); }
+.faq-item { border-bottom: 0.5px solid var(--parchment-deep); }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { width: 100%; text-align: left; background: none; border: none; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 14px; color: var(--cedar); font-weight: 400; transition: background 0.2s; }
+.faq-q:hover { background: rgba(26,92,72,0.04); }
+.faq-icon { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.3s; }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-a.open { max-height: 200px; }
+.faq-a p { padding: 0 2rem 1.5rem; font-size: 13px; color: var(--text-muted); line-height: 1.9; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="index.html">
+    <svg width="20" height="20" viewBox="0 0 56 56" fill="none">
+      <path class="np" d="M8 48 L28 8 L48 48" stroke="#F5F0E8" stroke-width="1.4" fill="none"/>
+      <path class="na" d="M16 34 L40 34" stroke="#C8E6DC" stroke-width="2.5"/>
+      <circle class="nd" cx="28" cy="8" r="3" fill="#C8E6DC"/>
+    </svg>
+    <span class="nav-wm">Passage</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta">Plan your trip</a>
+</nav>
+
+<div class="contact-layout">
+  <div class="contact-left">
+    <p class="page-eyebrow" style="color:var(--cedar-light);">Get in touch</p>
+    <h1 class="page-title" style="color:var(--cedar);padding-top:0;font-size:clamp(40px,5vw,64px);">We'd love to<br><em>hear from you.</em></h1>
+    <p style="font-size:13px;color:var(--text-muted);line-height:1.9;margin-bottom:3rem;max-width:400px;">Whether you have a question, a specific trip in mind, or just want to explore what's possible — reach out. A real person will respond within 4 hours.</p>
+
+    <div class="channel-list">
+      <a class="channel" href="https://wa.me/212600000000" target="_blank">
+        <div class="channel-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8V3h-5l1.72 1.72A10.96 10.96 0 0 0 12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10h-2" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/><path d="M8 12s1 2 4 2 4-2 4-2" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/><circle cx="9" cy="9" r="1" fill="#1A5C48"/><circle cx="15" cy="9" r="1" fill="#1A5C48"/></svg>
+        </div>
+        <div class="channel-info">
+          <span class="channel-name">WhatsApp</span>
+          <span class="channel-detail">+212 6 00 00 00 00 · Fastest response</span>
+        </div>
+        <span class="channel-arrow">→</span>
+      </a>
+      <a class="channel" href="mailto:hello@passage.ma">
+        <div class="channel-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="1" stroke="#1A5C48" stroke-width="1"/><path d="M2 8l10 6 10-6" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg>
+        </div>
+        <div class="channel-info">
+          <span class="channel-name">Email</span>
+          <span class="channel-detail">hello@passage.ma · Within 4 hours</span>
+        </div>
+        <span class="channel-arrow">→</span>
+      </a>
+      <a class="channel" href="https://instagram.com" target="_blank">
+        <div class="channel-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#1A5C48" stroke-width="1"/><circle cx="12" cy="12" r="4" stroke="#1A5C48" stroke-width="1"/><circle cx="17.5" cy="6.5" r="1" fill="#1A5C48"/></svg>
+        </div>
+        <div class="channel-info">
+          <span class="channel-name">Instagram</span>
+          <span class="channel-detail">@passage.ma · DMs welcome</span>
+        </div>
+        <span class="channel-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <div class="contact-right-pattern"><svg width="100%" height="100%" viewBox="0 0 500 800"><defs><pattern id="crp" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="20" fill="none" stroke="#F5F0E8" stroke-width="0.4"/><circle cx="30" cy="30" r="4" fill="none" stroke="#F5F0E8" stroke-width="0.3"/></pattern></defs><rect width="500" height="800" fill="url(#crp)"/></svg></div>
+    <div class="contact-right-overlay"></div>
+    <div class="contact-right-content">
+      <p class="page-eyebrow" style="color:var(--cedar-pale);opacity:0.55;margin-bottom:1.25rem;">Quick message</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,42px);font-weight:300;color:var(--parchment);line-height:1.1;margin-bottom:0.5rem;">Tell us what<br><em style="color:var(--cedar-pale);">you're thinking.</em></h2>
+      <p style="font-size:12px;color:rgba(200,230,220,0.4);line-height:1.8;margin-bottom:0;">No commitment. Just a conversation.</p>
+
+      <form class="contact-form" onsubmit="return false;">
+        <div class="cf-group">
+          <label class="cf-label">Your name</label>
+          <input class="cf-input" type="text" placeholder="First name">
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Email or WhatsApp</label>
+          <input class="cf-input" type="text" placeholder="How should we reach you?">
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">What's on your mind?</label>
+          <select class="cf-select">
+            <option>Planning a trip to Morocco</option>
+            <option>Question about a specific destination</option>
+            <option>Question about pricing</option>
+            <option>Cancellation or change</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Your message</label>
+          <textarea class="cf-textarea" placeholder="Tell us anything. Dates, interests, questions — whatever's on your mind."></textarea>
+        </div>
+        <button class="cf-submit" type="submit">Send message → We'll reply within 4h</button>
+      </form>
+
+      <div class="office-info">
+        <div class="office-row"><div class="office-dot"></div><div class="office-text"><strong>Based in Casablanca, Morocco</strong><br>Operating across all 12 destinations nationwide</div></div>
+        <div class="office-row"><div class="office-dot"></div><div class="office-text"><strong>Response hours</strong><br>7am–10pm Morocco time · WhatsApp 24/7 for active guests</div></div>
+        <div class="office-row"><div class="office-dot"></div><div class="office-text"><strong>Languages</strong><br>English, French, Arabic, Darija</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="response-band reveal">
+  <div class="response-inner">
+    <div class="resp-item"><span class="resp-n">4h</span><span class="resp-l">Max response time</span></div>
+    <div class="resp-item"><span class="resp-n">24/7</span><span class="resp-l">During your trip</span></div>
+    <div class="resp-item"><span class="resp-n">Real</span><span class="resp-l">Humans, always</span></div>
+  </div>
+</div>
+
+<section class="faq-contact reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">FAQ</p><h2 class="sec-title">Quick answers to<br><em>common questions.</em></h2></div>
+    <p class="sec-intro">Can't find what you need? Just ask us directly.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do I need to pay anything upfront?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>No. Sending a request or starting a conversation with us is completely free. We'll build your itinerary first, then discuss payment once you're happy with the plan. No commitment required until you're ready.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How far in advance should I reach out?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>Ideally 5–7 days minimum, 2–3 weeks for Sahara trips and peak season. That said, we love a challenge — reach out even if your trip is next week. We'll tell you what's possible.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I make changes after booking?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>Yes — up until 48 hours before departure, most changes are possible and free. During your trip, just WhatsApp us and we'll adapt in real time. Flexibility is built into everything we do.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What if something goes wrong during my trip?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>That's what we're here for. Our 24/7 WhatsApp line connects you directly to someone who knows Morocco, knows your itinerary, and can solve the problem immediately. You are never alone on a Passage trip.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you work with travel agencies?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>Yes. We partner with select travel agencies and concierges who want to offer their clients exceptional Morocco experiences. Contact us at partners@passage.ma to discuss trade arrangements.</p></div></div>
+  </div>
+</section>
+
+<div class="cta-band reveal" style="text-align:center;padding:6rem 3rem;">
+  <div class="cta-band-bg"><svg width="100%" height="100%" viewBox="0 0 800 400"><defs><pattern id="cp2" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 0L70 35L35 70L0 35Z" fill="none" stroke="#F5F0E8" stroke-width="0.3"/></pattern></defs><rect width="800" height="400" fill="url(#cp2)"/></svg></div>
+  <div class="cta-band-inner">
+    <h2>Ready to plan<br><em>your passage?</em></h2>
+    <p>The easiest way to start is to just say hello.</p>
+    <div class="cta-band-btns">
+      <a href="book.html" class="btn-cedar" style="background:var(--cedar-light);">Start planning</a>
+      <a href="https://wa.me/212600000000" class="btn-outline-parchment" target="_blank">WhatsApp us now</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name">Passage</span><p>Curated Morocco travel for those who want the real thing. Private, precise, unforgettable.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="destinations.html">Marrakech</a><a href="destinations.html">Fès</a><a href="destinations.html">Sahara</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="about.html">Our guides</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@passage.ma">hello@passage.ma</a><a href="#">WhatsApp</a><a href="#">Instagram</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Passage. All rights reserved.</p><p>passage.ma</p></div>
+</footer>
+<script src="passage.js"></script>
+</body>
+</html>

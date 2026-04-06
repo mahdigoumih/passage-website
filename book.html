@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Your Trip — Passage</title>
+<link rel="stylesheet" href="passage.css">
+<style>
+.book-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 0px); }
+.book-left { background: var(--cedar-deep); padding: 9rem 4rem 4rem; position: relative; overflow: hidden; }
+.book-left-pattern { position: absolute; inset: 0; opacity: 0.06; }
+.book-left-overlay { position: absolute; inset: 0; background: linear-gradient(160deg,rgba(10,35,24,0.7) 0%,transparent 100%); }
+.book-left-content { position: relative; z-index: 2; }
+.book-left-content h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px,4vw,54px); font-weight: 300; color: var(--parchment); line-height: 1.05; margin-bottom: 1.25rem; }
+.book-left-content h1 em { font-style: italic; color: var(--cedar-pale); }
+.book-left-content p { font-size: 13px; color: rgba(200,230,220,0.5); line-height: 1.9; margin-bottom: 2.5rem; }
+.trust-list { list-style: none; margin-bottom: 3rem; }
+.trust-list li { display: flex; align-items: center; gap: 12px; font-size: 12px; color: rgba(200,230,220,0.55); padding: 0.75rem 0; border-bottom: 0.5px solid rgba(200,230,220,0.08); }
+.trust-list li:last-child { border-bottom: none; }
+.trust-list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--cedar-light); flex-shrink: 0; }
+.testimonial-mini { background: rgba(200,230,220,0.06); border: 0.5px solid rgba(200,230,220,0.12); padding: 1.5rem; margin-top: 2rem; }
+.tm-quote { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-style: italic; color: var(--parchment); line-height: 1.6; margin-bottom: 0.75rem; }
+.tm-author { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cedar-pale); opacity: 0.5; }
+
+.book-right { background: var(--parchment); padding: 9rem 4rem 4rem; }
+.form-section-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--cedar); font-weight: 400; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 0.5px solid var(--parchment-dark); }
+.form-group { margin-bottom: 1.25rem; }
+.form-label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cedar-light); margin-bottom: 6px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; background: var(--parchment-dark); border: 0.5px solid var(--parchment-deep);
+  color: var(--text-primary); font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 300;
+  padding: 11px 14px; outline: none; transition: border-color 0.2s; appearance: none;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--parchment-deep); }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--cedar-light); background: var(--parchment); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-select option { background: var(--parchment); color: var(--text-primary); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-divider { margin: 2rem 0; border: none; border-top: 0.5px solid var(--parchment-dark); }
+.checkbox-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.checkbox-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-muted); cursor: pointer; padding: 6px 12px; border: 0.5px solid var(--parchment-deep); transition: all 0.2s; }
+.checkbox-item:hover { border-color: var(--cedar-light); color: var(--cedar); }
+.checkbox-item input { display: none; }
+.checkbox-item.checked { background: var(--cedar-faint); border-color: var(--cedar-light); color: var(--cedar); }
+.form-submit { width: 100%; background: var(--cedar); color: var(--parchment); border: none; padding: 16px; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 1.5rem; }
+.form-submit:hover { background: var(--cedar-mid); }
+.form-note { font-size: 11px; color: var(--text-soft); line-height: 1.7; margin-top: 1rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="index.html">
+    <svg width="20" height="20" viewBox="0 0 56 56" fill="none">
+      <path class="np" d="M8 48 L28 8 L48 48" stroke="#F5F0E8" stroke-width="1.4" fill="none"/>
+      <path class="na" d="M16 34 L40 34" stroke="#C8E6DC" stroke-width="2.5"/>
+      <circle class="nd" cx="28" cy="8" r="3" fill="#C8E6DC"/>
+    </svg>
+    <span class="nav-wm">Passage</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta" style="background:var(--parchment-dark);">Plan your trip</a>
+</nav>
+
+<div class="book-layout">
+  <div class="book-left">
+    <div class="book-left-pattern"><svg width="100%" height="100%" viewBox="0 0 500 900"><defs><pattern id="bp" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 0L60 30L30 60L0 30Z" fill="none" stroke="#F5F0E8" stroke-width="0.4"/></pattern></defs><rect width="500" height="900" fill="url(#bp)"/></svg></div>
+    <div class="book-left-overlay"></div>
+    <div class="book-left-content">
+      <p class="page-eyebrow" style="margin-bottom:1.25rem;">Start here</p>
+      <h1>Plan your<br><em>passage.</em></h1>
+      <p>Tell us about your trip. We'll respond within 4 hours with ideas, questions, and a plan to build the best version of your Morocco experience.</p>
+      <ul class="trust-list">
+        <li>100% private — your group only, always</li>
+        <li>Response within 4 hours</li>
+        <li>Free cancellation up to 48h before</li>
+        <li>No upfront payment required</li>
+        <li>Unlimited itinerary revisions</li>
+        <li>24/7 WhatsApp support during your trip</li>
+      </ul>
+      <div class="testimonial-mini">
+        <p class="tm-quote">"One message. Everything handled. I didn't think about logistics once."</p>
+        <span class="tm-author">Anya K. — New York · Full Morocco tour</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="book-right">
+    <form onsubmit="return false;">
+      <div class="form-section-title">Your journey details</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First name</label>
+          <input class="form-input" type="text" placeholder="Your first name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last name</label>
+          <input class="form-input" type="text" placeholder="Your last name">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" type="email" placeholder="hello@youremail.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">WhatsApp number (optional)</label>
+        <input class="form-input" type="tel" placeholder="+1 555 000 0000">
+      </div>
+
+      <hr class="form-divider">
+      <div class="form-section-title">Trip details</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Arrival date</label>
+          <input class="form-input" type="text" placeholder="DD / MM / YYYY">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Departure date</label>
+          <input class="form-input" type="text" placeholder="DD / MM / YYYY">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Number of travelers</label>
+          <select class="form-select">
+            <option>Solo</option>
+            <option>2 people</option>
+            <option>3–4 people</option>
+            <option>5–8 people</option>
+            <option>9+ people</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Budget range</label>
+          <select class="form-select">
+            <option>Under €1,000 / person</option>
+            <option>€1,000–2,000 / person</option>
+            <option>€2,000–4,000 / person</option>
+            <option>€4,000+ / person</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Destinations of interest</label>
+        <div class="checkbox-group" id="dest-group">
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Marrakech</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Fès</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Sahara</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Chefchaouen</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Essaouira</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Atlas Mountains</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Drâa Valley</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Not sure yet</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Services needed</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Private guide</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Accommodation</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Transfers</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">Full concierge</label>
+          <label class="checkbox-item" onclick="this.classList.toggle('checked')"><input type="checkbox">All of the above</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tell us about your trip vision</label>
+        <textarea class="form-textarea" placeholder="What excites you about Morocco? What kind of traveler are you? What do you want to avoid? The more you tell us, the better we can serve you."></textarea>
+      </div>
+
+      <button class="form-submit" type="submit">Send my request → We'll respond within 4h</button>
+      <p class="form-note">No payment required. No commitment. Just a conversation to start building your Morocco experience.</p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name">Passage</span><p>Curated Morocco travel for those who want the real thing. Private, precise, unforgettable.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="destinations.html">Marrakech</a><a href="destinations.html">Fès</a><a href="destinations.html">Sahara</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="about.html">Our guides</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@passage.ma">hello@passage.ma</a><a href="contact.html">WhatsApp</a><a href="contact.html">Instagram</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Passage. All rights reserved.</p><p>passage.ma</p></div>
+</footer>
+<script src="passage.js"></script>
+</body>
+</html>

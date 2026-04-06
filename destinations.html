@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destinations — Passage</title>
+<link rel="stylesheet" href="passage.css">
+<style>
+.dest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.dest-card { background: var(--cedar); position: relative; overflow: hidden; cursor: pointer; min-height: 320px; display: flex; align-items: flex-end; transition: transform 0.4s; }
+.dest-card:hover { transform: scale(1.01); }
+.dest-card.large { grid-column: span 2; min-height: 420px; }
+.dest-bg { position: absolute; inset: 0; transition: transform 0.6s; }
+.dest-card:hover .dest-bg { transform: scale(1.04); }
+.dest-d1 { background: linear-gradient(160deg,#1A5C48,#0F3D2F); }
+.dest-d2 { background: linear-gradient(160deg,#245242,#122A1E); }
+.dest-d3 { background: linear-gradient(160deg,#1E4A3A,#0A2218); }
+.dest-d4 { background: linear-gradient(160deg,#2A6350,#153828); }
+.dest-d5 { background: linear-gradient(160deg,#163826,#081810); }
+.dest-d6 { background: linear-gradient(160deg,#1F5040,#0D2E20); }
+.dest-d7 { background: linear-gradient(160deg,#234E3C,#0F2A1E); }
+.dest-d8 { background: linear-gradient(160deg,#18422E,#081A10); }
+.dest-pat { position: absolute; inset: 0; opacity: 0.09; }
+.dest-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,24,16,0.88) 0%, transparent 55%); }
+.dest-content { position: relative; z-index: 2; padding: 2rem; width: 100%; }
+.dest-tag { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(200,230,220,0.5); display: block; margin-bottom: 6px; }
+.dest-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: var(--parchment); display: block; margin-bottom: 6px; }
+.dest-card.large .dest-name { font-size: 42px; }
+.dest-desc { font-size: 12px; color: rgba(200,230,220,0.5); line-height: 1.7; margin-bottom: 1rem; max-width: 400px; }
+.dest-link { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cedar-pale); opacity: 0; transition: opacity 0.3s; display: flex; align-items: center; gap: 6px; }
+.dest-card:hover .dest-link { opacity: 1; }
+
+.dest-detail { background: var(--parchment); }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+.detail-text p { font-size: 13px; color: var(--text-muted); line-height: 2; margin-bottom: 1.25rem; }
+.highlights { margin-top: 2rem; }
+.highlight { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 0.5px solid var(--parchment-dark); }
+.highlight:last-child { border-bottom: none; }
+.hl-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cedar-light); flex-shrink: 0; margin-top: 5px; }
+.hl-text h4 { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--cedar); margin-bottom: 3px; font-weight: 400; }
+.hl-text p { font-size: 12px; color: var(--text-muted); line-height: 1.7; margin: 0; }
+.detail-aside { }
+.best-time { background: var(--cedar-faint); border: 0.5px solid var(--cedar-pale); padding: 2rem; margin-bottom: 1.5rem; }
+.bt-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cedar-light); margin-bottom: 1rem; display: block; }
+.bt-months { display: flex; flex-wrap: wrap; gap: 6px; }
+.month { font-size: 11px; padding: 4px 10px; background: var(--cedar); color: var(--parchment); border-radius: 2px; }
+.month.off { background: var(--parchment-dark); color: var(--text-muted); }
+.aside-book { background: var(--cedar); padding: 2rem; text-align: center; }
+.aside-book p { font-size: 13px; color: var(--cedar-pale); opacity: 0.6; line-height: 1.8; margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="index.html">
+    <svg width="20" height="20" viewBox="0 0 56 56" fill="none">
+      <path class="np" d="M8 48 L28 8 L48 48" stroke="#F5F0E8" stroke-width="1.4" fill="none"/>
+      <path class="na" d="M16 34 L40 34" stroke="#C8E6DC" stroke-width="2.5"/>
+      <circle class="nd" cx="28" cy="8" r="3" fill="#C8E6DC"/>
+    </svg>
+    <span class="nav-wm">Passage</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html" class="active">Destinations</a></li>
+    <li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta">Plan your trip</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-pattern"><svg width="100%" height="100%" viewBox="0 0 900 500"><defs><pattern id="zp" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="80" height="80" fill="none" stroke="#F5F0E8" stroke-width="0.35"/><circle cx="40" cy="40" r="14" fill="none" stroke="#F5F0E8" stroke-width="0.35"/></pattern></defs><rect width="900" height="500" fill="url(#zp)"/></svg></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Where we go</p>
+    <h1 class="page-title">Twelve destinations.<br><em>Endless depth.</em></h1>
+    <p class="page-sub">Every city has a surface. We know what's underneath. From the imperial cities of the north to the deep Sahara in the south — we've mapped it all, and we know who to call.</p>
+  </div>
+</div>
+
+<section style="background:var(--parchment-dark);padding:5rem 3rem;">
+  <div class="sec-header">
+    <div><p class="eyebrow">All destinations</p><h2 class="sec-title">Choose your<br><em>Morocco.</em></h2></div>
+    <p class="sec-intro">Hover to discover. Click to explore each destination in depth.</p>
+  </div>
+  <div class="dest-grid reveal">
+    <div class="dest-card large reveal rd1">
+      <div class="dest-bg dest-d1"></div>
+      <svg class="dest-pat" viewBox="0 0 600 420"><defs><pattern id="dp1" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="20" fill="none" stroke="#F5F0E8" stroke-width="0.4"/></pattern></defs><rect width="600" height="420" fill="url(#dp1)"/></svg>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <span class="dest-tag">Imperial city · North</span>
+        <span class="dest-name">Marrakech</span>
+        <p class="dest-desc">The Red City. A sensory overload in the best possible way — souks, riads, Jemaa el-Fna, rooftop hammams, and Atlas day trips that most visitors never find.</p>
+        <span class="dest-link">Explore Marrakech →</span>
+      </div>
+    </div>
+    <div class="dest-card reveal rd2">
+      <div class="dest-bg dest-d2"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <span class="dest-tag">Ancient medina · North</span>
+        <span class="dest-name">Fès</span>
+        <p class="dest-desc">The world's largest living medieval city. We know which gate to enter through, which tannery rooftop to use, and where to have the best bastilla.</p>
+        <span class="dest-link">Explore Fès →</span>
+      </div>
+    </div>
+    <div class="dest-card reveal rd1">
+      <div class="dest-bg dest-d3"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <span class="dest-tag">Desert · South-East</span>
+        <span class="dest-name">Sahara</span>
+        <p class="dest-desc">Erg Chebbi or Erg Chegaga. Camelback at sunset. Private camp under the stars. Not the tourist version — the real one.</p>
+        <span class="dest-link">Explore the Sahara →</span>
+      </div>
+    </div>
+    <div class="dest-card reveal rd2">
+      <div class="dest-bg dest-d4"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <span class="dest-tag">Mountain village · North</span>
+        <span class="dest-name">Chefchaouen</span>
+        <p class="dest-desc">The blue city in the Rif. Every alley a photograph. We know when to go, and the guesthouses worth the climb.</p>
+        <span class="dest-link">Explore Chefchaouen →</span>
+      </div>
+    </div>
+    <div class="dest-card reveal rd1">
+      <div class="dest-bg dest-d5"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <span class="dest-tag">Atlantic coast · West</span>
+        <span class="dest-name">Essaouira</span>
+        <p class="dest-desc">Wind, ramparts, argan oil, and the Atlantic. A completely different Morocco from the imperial cities.</p>
+        <span class="dest-link">Explore Essaouira →</span>
+      </div>
+    </div>
+    <div class="dest-card reveal rd2">
+      <div class="dest-bg dest-d6"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <span class="dest-tag">Imperial city · North</span>
+        <span class="dest-name">Meknès</span>
+        <p class="dest-desc">Morocco's most underrated imperial city. Quieter, slower, and more authentic than its neighbours — for those who know.</p>
+        <span class="dest-link">Explore Meknès →</span>
+      </div>
+    </div>
+    <div class="dest-card reveal rd1">
+      <div class="dest-bg dest-d7"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <span class="dest-tag">Atlantic · North-West</span>
+        <span class="dest-name">Rabat</span>
+        <p class="dest-desc">The capital. Elegant, modern, and largely untouched by mass tourism. Home to the best contemporary art scene in Morocco.</p>
+        <span class="dest-link">Explore Rabat →</span>
+      </div>
+    </div>
+    <div class="dest-card reveal rd2">
+      <div class="dest-bg dest-d8"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-content">
+        <span class="dest-tag">Valley · South</span>
+        <span class="dest-name">Drâa Valley</span>
+        <p class="dest-desc">A 200km palm grove stretching to the Sahara. Kasbahs, oases, and Aït Benhaddou — a journey through deep southern Morocco.</p>
+        <span class="dest-link">Explore Drâa Valley →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dest-detail reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Featured destination</p><h2 class="sec-title">Marrakech —<br><em>the full picture.</em></h2></div>
+    <p class="sec-intro">The most visited city in Morocco. And still, most visitors only scratch the surface.</p>
+  </div>
+  <div class="detail-grid">
+    <div class="detail-text">
+      <p>Marrakech is overwhelming by design. The medina's maze of souks, the noise of Jemaa el-Fna, the heat bouncing off red walls — it's a city that deliberately disorients. That's exactly why having a guide who knows it matters.</p>
+      <p>With Passage, you don't queue at the tanneries. You don't get taken to your guide's cousin's carpet shop. You find the hammam that locals actually use, the rooftop restaurant with no sign, the riad that was converted last year and has ten rooms and two guests.</p>
+      <p>We also organise day trips that most visitors never attempt: the Ourika Valley in bloom, Ouarzazate through the Atlas passes, a private sunrise at Ksar of Ait Benhaddou before the tour buses arrive.</p>
+      <div class="highlights">
+        <div class="highlight"><div class="hl-dot"></div><div class="hl-text"><h4>Jemaa el-Fna at dawn</h4><p>Before the crowds, the square belongs to juice vendors and pigeons. We know exactly when to go.</p></div></div>
+        <div class="highlight"><div class="hl-dot"></div><div class="hl-text"><h4>The hidden hammam</h4><p>A neighbourhood hammam that hasn't been featured in a magazine — genuine, affordable, extraordinary.</p></div></div>
+        <div class="highlight"><div class="hl-dot"></div><div class="hl-text"><h4>Atlas day trip, done right</h4><p>Our driver knows the back roads. Our guide knows the villages. You know nothing — which is the best way to experience it.</p></div></div>
+      </div>
+    </div>
+    <div class="detail-aside">
+      <div class="best-time">
+        <span class="bt-label">Best time to visit</span>
+        <div class="bt-months">
+          <span class="month off">Jan</span><span class="month off">Feb</span><span class="month">Mar</span><span class="month">Apr</span><span class="month">May</span><span class="month off">Jun</span><span class="month off">Jul</span><span class="month off">Aug</span><span class="month off">Sep</span><span class="month">Oct</span><span class="month">Nov</span><span class="month off">Dec</span>
+        </div>
+      </div>
+      <div class="aside-book">
+        <p>Ready to experience Marrakech the way it's meant to be experienced?</p>
+        <a href="book.html" class="btn-parchment">Plan your Marrakech trip</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <div class="cta-band-bg"><svg width="100%" height="100%" viewBox="0 0 800 500"><defs><pattern id="cp" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 0L70 35L35 70L0 35Z" fill="none" stroke="#F5F0E8" stroke-width="0.3"/></pattern></defs><rect width="800" height="500" fill="url(#cp)"/></svg></div>
+  <div class="cta-band-inner">
+    <h2>Not sure where<br><em>to go?</em></h2>
+    <p>Tell us how you travel. We'll tell you where to go.</p>
+    <div class="cta-band-btns">
+      <a href="book.html" class="btn-cedar" style="background:var(--cedar-light);">Start planning</a>
+      <a href="contact.html" class="btn-outline-parchment">Ask us directly</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name">Passage</span><p>Curated Morocco travel for those who want the real thing. Private, precise, unforgettable.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="destinations.html">Marrakech</a><a href="destinations.html">Fès</a><a href="destinations.html">Sahara</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="about.html">Our guides</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@passage.ma">hello@passage.ma</a><a href="contact.html">WhatsApp</a><a href="contact.html">Instagram</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Passage. All rights reserved.</p><p>passage.ma</p></div>
+</footer>
+<script src="passage.js"></script>
+</body>
+</html>

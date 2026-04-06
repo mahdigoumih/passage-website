@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passage — Private Morocco Travel</title>
+<link rel="stylesheet" href="passage.css">
+<style>
+.hero{min-height:100vh;background:var(--cedar-deep);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:5rem;}
+.hero-pattern{position:absolute;inset:0;z-index:0;will-change:transform;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,35,24,0.88) 0%,rgba(26,92,72,0.35) 100%);z-index:1;}
+.hero-content{position:relative;z-index:2;padding:3rem 3rem 0;max-width:940px;margin:0 auto;width:100%;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,230,220,0.08);border:0.5px solid rgba(200,230,220,0.18);padding:6px 14px;margin-bottom:1.75rem;opacity:0;animation:fadeUp 0.8s 0.1s forwards;}
+.hero-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--cedar-light);}
+.hero-badge span{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--cedar-pale);opacity:0.7;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,7vw,88px);font-weight:300;line-height:1.0;color:var(--parchment);margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.8s 0.25s forwards;}
+.hero-title em{font-style:italic;color:var(--cedar-pale);}
+.hero-sub{font-size:13px;color:rgba(200,230,220,0.5);line-height:1.9;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+.search-box{background:var(--parchment);display:flex;align-items:stretch;opacity:0;animation:fadeUp 0.8s 0.55s forwards;margin-bottom:1.25rem;}
+.sf{flex:1;display:flex;flex-direction:column;padding:12px 16px;border-right:0.5px solid var(--parchment-dark);cursor:pointer;transition:background 0.15s;text-align:left;}
+.sf:hover{background:var(--cedar-faint);}
+.sf:last-of-type{border-right:none;}
+.sf-label{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cedar-light);margin-bottom:3px;}
+.sf-val{font-size:13px;color:var(--text-primary);font-weight:400;}
+.sf-ph{font-size:13px;color:var(--parchment-deep);}
+.search-btn{background:var(--cedar);color:var(--parchment);border:none;padding:0 28px;cursor:pointer;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;transition:background 0.2s;flex-shrink:0;}
+.search-btn:hover{background:var(--cedar-mid);}
+.search-hint{font-size:11px;color:rgba(200,230,220,0.3);letter-spacing:0.04em;opacity:0;animation:fadeUp 0.8s 0.7s forwards;margin-bottom:2rem;}
+.search-hint a{color:var(--cedar-pale);opacity:0.5;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.trust-strip{background:rgba(10,35,24,0.5);border-top:0.5px solid rgba(200,230,220,0.08);display:flex;justify-content:center;position:relative;z-index:2;}
+.trust-item{display:flex;align-items:center;gap:10px;padding:1.25rem 2.5rem;border-right:0.5px solid rgba(200,230,220,0.07);}
+.trust-item:last-child{border-right:none;}
+.trust-num{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--parchment);display:block;}
+.trust-label{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cedar-pale);opacity:0.45;line-height:1.4;}
+
+/* FEATURES */
+.features{background:var(--parchment);}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--parchment-dark);margin-top:3.5rem;}
+.feat{background:var(--parchment);padding:2rem 1.75rem;transition:background 0.3s;position:relative;overflow:hidden;}
+.feat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cedar);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.feat:hover{background:var(--cedar-faint);}
+.feat:hover::after{transform:scaleX(1);}
+.feat-icon{margin-bottom:1.25rem;}
+.feat-title{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--cedar);font-weight:400;margin-bottom:0.6rem;line-height:1.2;}
+.feat-desc{font-size:12px;color:var(--text-muted);line-height:1.8;}
+
+/* SIGHTS */
+.sights{background:var(--parchment-dark);padding:6rem 0;}
+.sights-header{padding:0 3rem 2.5rem;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:0.5px solid var(--parchment-deep);}
+.sights-wrap{overflow-x:auto;scrollbar-width:none;padding:2.5rem 3rem;}
+.sights-wrap::-webkit-scrollbar{display:none;}
+.sights-track{display:flex;gap:16px;width:max-content;}
+.sight-card{width:220px;flex-shrink:0;cursor:pointer;transition:transform 0.3s;}
+.sight-card:hover{transform:translateY(-4px);}
+.sight-img{width:100%;height:160px;border-radius:2px;position:relative;overflow:hidden;margin-bottom:0.75rem;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px;}
+.sc-bg{position:absolute;inset:0;}
+.sight-plus{position:relative;z-index:2;width:24px;height:24px;background:rgba(245,240,232,0.15);display:flex;align-items:center;justify-content:center;}
+.sight-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;color:var(--cedar);margin-bottom:4px;}
+.sight-loc{font-size:11px;color:var(--text-muted);line-height:1.6;}
+.sight-tag{display:inline-block;margin-top:8px;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--cedar-light);border:0.5px solid var(--cedar-pale);padding:3px 8px;}
+
+/* SAFETY */
+.safety{background:var(--cedar-faint);}
+.safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3.5rem;}
+.safety-cards{display:flex;flex-direction:column;gap:1px;background:var(--cedar-pale);}
+.safety-card{background:var(--cedar-faint);padding:1.75rem 2rem;transition:background 0.25s;}
+.safety-card:hover{background:var(--parchment);}
+.sc-title{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--cedar);font-weight:400;margin-bottom:0.5rem;}
+.sc-desc{font-size:12px;color:var(--text-muted);line-height:1.8;}
+.safety-visual{background:var(--cedar);aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.sv-pat{position:absolute;inset:0;opacity:0.08;}
+.sv-quote{position:relative;z-index:2;text-align:center;padding:2.5rem;}
+.sv-quote p{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--parchment);line-height:1.6;}
+.sv-quote cite{display:block;margin-top:1rem;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--cedar-pale);opacity:0.5;font-style:normal;}
+
+/* REVIEWS */
+.reviews{background:var(--parchment);}
+.reviews-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;padding-bottom:2rem;border-bottom:0.5px solid var(--parchment-dark);}
+.ta-badge{display:flex;align-items:center;gap:10px;}
+.ta-score{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--cedar);font-weight:300;}
+.ta-label{font-size:11px;color:var(--text-muted);line-height:1.5;}
+.ta-stars{color:var(--cedar-light);font-size:13px;letter-spacing:2px;}
+.reviews-count{font-size:13px;color:var(--text-muted);}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--parchment-dark);}
+.review{background:var(--parchment);padding:2rem;}
+.review-date{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-soft);margin-bottom:0.75rem;}
+.review-title{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--cedar);font-weight:400;margin-bottom:0.75rem;line-height:1.3;}
+.review-body{font-size:12px;color:var(--text-muted);line-height:1.85;margin-bottom:1.25rem;}
+.review-author{display:flex;align-items:center;gap:10px;}
+.review-avatar{width:32px;height:32px;border-radius:50%;background:var(--cedar);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:12px;color:var(--parchment);flex-shrink:0;}
+.review-name{font-size:11px;color:var(--text-muted);font-weight:400;}
+.review-trip{font-size:10px;color:var(--text-soft);}
+.review-stars{color:var(--cedar-light);font-size:10px;letter-spacing:1px;margin-bottom:0.5rem;}
+
+/* PRESS */
+.press{background:var(--parchment-dark);padding:3.5rem 3rem;text-align:center;}
+.press-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);opacity:0.5;margin-bottom:1.75rem;}
+.press-logos{display:flex;justify-content:center;align-items:center;gap:3rem;flex-wrap:wrap;}
+.press-logo{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text-muted);opacity:0.3;font-style:italic;transition:opacity 0.2s;cursor:default;}
+.press-logo:hover{opacity:0.65;}
+
+/* HOW */
+.how{background:var(--parchment);}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--parchment-deep);margin-top:3.5rem;border:0.5px solid var(--parchment-deep);}
+.how-step{background:var(--parchment);padding:2.5rem 2rem;}
+.hs-num{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:var(--cedar);opacity:0.12;line-height:1;margin-bottom:1.25rem;display:block;}
+.hs-title{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--cedar);margin-bottom:0.75rem;font-weight:400;}
+.hs-desc{font-size:12px;color:var(--text-muted);line-height:1.9;}
+.hs-tag{display:inline-block;margin-top:1.25rem;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--cedar-light);border:0.5px solid var(--cedar-pale);padding:4px 12px;}
+
+/* WORLD */
+.world{background:var(--cedar);padding:5rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.world-bg{position:absolute;inset:0;opacity:0.04;}
+.world-inner{position:relative;z-index:2;}
+.world-num{font-family:'Cormorant Garamond',serif;font-size:clamp(60px,10vw,120px);font-weight:300;color:var(--parchment);line-height:1;margin-bottom:0.5rem;}
+.world-sub{font-size:13px;color:var(--cedar-pale);opacity:0.55;margin-bottom:0;}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+
+<nav id="nav">
+  <a class="nav-logo" href="index.html">
+    <svg width="20" height="20" viewBox="0 0 56 56" fill="none">
+      <path class="np" d="M8 48 L28 8 L48 48" stroke="#F5F0E8" stroke-width="1.4" fill="none"/>
+      <path class="na" d="M16 34 L40 34" stroke="#C8E6DC" stroke-width="2.5"/>
+      <circle class="nd" cx="28" cy="8" r="3" fill="#C8E6DC"/>
+    </svg>
+    <span class="nav-wm">Passage</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta">Plan your trip</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern" id="heroBg">
+    <svg width="100%" height="100%" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="zp" x="0" y="0" width="90" height="90" patternUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="90" height="90" fill="none" stroke="#F5F0E8" stroke-width="0.35"/>
+        <rect x="22" y="22" width="46" height="46" fill="none" stroke="#F5F0E8" stroke-width="0.35" transform="rotate(45 45 45)"/>
+        <circle cx="45" cy="45" r="9" fill="none" stroke="#F5F0E8" stroke-width="0.35"/>
+        <circle cx="45" cy="45" r="2" fill="#F5F0E8" opacity="0.3"/>
+      </pattern></defs>
+      <rect width="900" height="700" fill="url(#zp)"/>
+    </svg>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="hero-badge-dot"></div><span>Private Morocco travel · Cancel free 48h before departure</span></div>
+    <h1 class="hero-title">Comfortable private journeys<br>with <em>expert local guides.</em></h1>
+    <p class="hero-sub">From Casablanca airport to the Sahara dunes — door-to-door service in a private vehicle, with a guide who speaks your language and knows every road, riad, and hidden corner in Morocco.</p>
+    <div class="search-box">
+      <div class="sf"><span class="sf-label">From city, hotel, airport</span><span class="sf-ph">Casablanca, Marrakech…</span></div>
+      <div class="sf"><span class="sf-label">To city, hotel, airport</span><span class="sf-ph">Fès, Sahara, Chefchaouen…</span></div>
+      <div class="sf"><span class="sf-label">Departure date</span><span class="sf-ph">Choose date</span></div>
+      <div class="sf" style="border-right:none;"><span class="sf-label">Travelers</span><span class="sf-val">2</span></div>
+      <button class="search-btn">Search</button>
+    </div>
+    <p class="search-hint">Can't find your route or need a round trip? <a href="contact.html">Request a custom route</a></p>
+  </div>
+  <div class="trust-strip">
+    <div class="trust-item"><div><span class="trust-num">500+</span><span class="trust-label">Happy travelers</span></div></div>
+    <div class="trust-item"><div><span class="trust-num">12</span><span class="trust-label">Destinations in Morocco</span></div></div>
+    <div class="trust-item"><div><span class="trust-num">5★</span><span class="trust-label">TripAdvisor rating</span></div></div>
+    <div class="trust-item"><div><span class="trust-num">48h</span><span class="trust-label">Free cancellation window</span></div></div>
+    <div class="trust-item"><div><span class="trust-num">100%</span><span class="trust-label">Private groups only</span></div></div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="mi"><span class="md"></span>Add curated stops</span><span class="mi"><span class="md"></span>English-speaking guides</span><span class="mi"><span class="md"></span>Cancel free 48h before</span><span class="mi"><span class="md"></span>Door-to-door service</span><span class="mi"><span class="md"></span>On your schedule</span><span class="mi"><span class="md"></span>Vetted local guides</span><span class="mi"><span class="md"></span>Private vehicle always</span><span class="mi"><span class="md"></span>Add curated stops</span><span class="mi"><span class="md"></span>English-speaking guides</span><span class="mi"><span class="md"></span>Cancel free 48h before</span><span class="mi"><span class="md"></span>Door-to-door service</span><span class="mi"><span class="md"></span>On your schedule</span><span class="mi"><span class="md"></span>Vetted local guides</span><span class="mi"><span class="md"></span>Private vehicle always</span>
+  </div>
+</div>
+
+<!-- FEATURES — from Daytrip's homepage sections -->
+<section class="features reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Why Passage</p><h2 class="sec-title">Private rides designed<br><em>for your peace of mind.</em></h2></div>
+    <p class="sec-intro">Everything Daytrip does for Europe, we do for Morocco — with deeper local knowledge and a smaller, more personal touch.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat reveal rd1">
+      <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L12 22M2 12L22 12" stroke="#1A5C48" stroke-width="0.75" stroke-linecap="round"/><circle cx="12" cy="12" r="10" stroke="#1A5C48" stroke-width="0.75"/></svg></div>
+      <h3 class="feat-title">Add curated stops</h3>
+      <p class="feat-desc">Explore as you travel and turn your transfer into an experience. We've hand-picked Morocco's best sights along every route.</p>
+    </div>
+    <div class="feat reveal rd2">
+      <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M12 8v4l3 3" stroke="#1A5C48" stroke-width="0.75" stroke-linecap="round"/></svg></div>
+      <h3 class="feat-title">On your schedule</h3>
+      <p class="feat-desc">We adapt to you. Book a pickup whenever you need and count on us to be exactly where you said, when you said.</p>
+    </div>
+    <div class="feat reveal rd3">
+      <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#1A5C48" stroke-width="0.75" stroke-linecap="round"/></svg></div>
+      <h3 class="feat-title">Local, English-speaking guides</h3>
+      <p class="feat-desc">Our guides are carefully handpicked. Individually interviewed, locally trained, and passionate about sharing real Morocco.</p>
+    </div>
+    <div class="feat reveal rd4">
+      <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="#1A5C48" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 class="feat-title">Cancel free, 48h before</h3>
+      <p class="feat-desc">Travel plans change. Cancel for free up to 48 hours before your departure — no questions asked, no penalties.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SIGHTS CAROUSEL -->
+<div class="sights reveal">
+  <div class="sights-header">
+    <div><p class="eyebrow">Curated stops</p><h2 class="sec-title">Explore the best sights<br><em>on the way.</em></h2></div>
+    <span style="font-size:11px;color:var(--text-muted);">Drag to explore →</span>
+  </div>
+  <div class="sights-wrap drag-scroll">
+    <div class="sights-track">
+      <div class="sight-card"><div class="sight-img"><div class="sc-bg" style="background:linear-gradient(135deg,#1A5C48,#0F3D2F);position:absolute;inset:0;"></div><div class="sight-plus"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="#F5F0E8" stroke-width="1"/></svg></div></div><div class="sight-name">Jemaa el-Fna Square</div><div class="sight-loc">Storytellers, musicians, and the world's greatest open-air spectacle — best at dusk.</div><span class="sight-tag">Marrakech · 0h from CMN</span></div>
+      <div class="sight-card"><div class="sight-img"><div class="sc-bg" style="background:linear-gradient(135deg,#245242,#122A1E);position:absolute;inset:0;"></div><div class="sight-plus"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="#F5F0E8" stroke-width="1"/></svg></div></div><div class="sight-name">Chouara Tanneries</div><div class="sight-loc">Ancient leather dyeing pits unchanged for a millennium. Best from a rooftop terrace at dawn.</div><span class="sight-tag">Fès · En route from Rabat</span></div>
+      <div class="sight-card"><div class="sight-img"><div class="sc-bg" style="background:linear-gradient(135deg,#1E4A3A,#0A2218);position:absolute;inset:0;"></div><div class="sight-plus"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="#F5F0E8" stroke-width="1"/></svg></div></div><div class="sight-name">Erg Chebbi Dunes</div><div class="sight-loc">The Sahara's most dramatic landscape — 150m sand dunes, silence, and a sky full of stars.</div><span class="sight-tag">Merzouga · 9h from Marrakech</span></div>
+      <div class="sight-card"><div class="sight-img"><div class="sc-bg" style="background:linear-gradient(135deg,#2A6350,#153828);position:absolute;inset:0;"></div><div class="sight-plus"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="#F5F0E8" stroke-width="1"/></svg></div></div><div class="sight-name">Aït Benhaddou Ksar</div><div class="sight-loc">UNESCO World Heritage ksar of earthen clay. Filming location for Gladiator and Game of Thrones.</div><span class="sight-tag">Drâa Valley · En route to Sahara</span></div>
+      <div class="sight-card"><div class="sight-img"><div class="sc-bg" style="background:linear-gradient(135deg,#163826,#081810);position:absolute;inset:0;"></div><div class="sight-plus"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="#F5F0E8" stroke-width="1"/></svg></div></div><div class="sight-name">Chefchaouen Medina</div><div class="sight-loc">The legendary blue city of the Rif Mountains. Every alley a photograph. Best before 8am.</div><span class="sight-tag">Chefchaouen · 4h from Rabat</span></div>
+      <div class="sight-card"><div class="sight-img"><div class="sc-bg" style="background:linear-gradient(135deg,#1F5040,#0D2E20);position:absolute;inset:0;"></div><div class="sight-plus"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="#F5F0E8" stroke-width="1"/></svg></div></div><div class="sight-name">Essaouira Ramparts</div><div class="sight-loc">18th-century sea walls, Atlantic winds, argan trees, and the freshest fish you'll ever eat.</div><span class="sight-tag">Essaouira · 2.5h from Marrakech</span></div>
+      <div class="sight-card"><div class="sight-img"><div class="sc-bg" style="background:linear-gradient(135deg,#234E3C,#0F2A1E);position:absolute;inset:0;"></div><div class="sight-plus"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="#F5F0E8" stroke-width="1"/></svg></div></div><div class="sight-name">Ourika Valley</div><div class="sight-loc">Lush Berber villages climbing into the Atlas Mountains. Waterfalls, saffron farms, and real mint tea.</div><span class="sight-tag">Atlas · 1h from Marrakech</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SAFETY — inspired by Daytrip's "Dedication to safety" section -->
+<section class="safety reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Our standards</p><h2 class="sec-title">Dedication to<br><em>quality & safety.</em></h2></div>
+    <p class="sec-intro">We individually meet every Passage guide. Our standards are non-negotiable — and our guests feel it from the first minute.</p>
+  </div>
+  <div class="safety-grid">
+    <div class="safety-cards">
+      <div class="safety-card">
+        <h3 class="sc-title">Carefully vetted guides</h3>
+        <p class="sc-desc">We individually interview every Passage guide. They meet our standards for language, knowledge, safety, and genuine hospitality — before they ever meet a guest.</p>
+      </div>
+      <div class="safety-card">
+        <h3 class="sc-title">Clean, comfortable vehicles</h3>
+        <p class="sc-desc">Strict vehicle standards — modern, air-conditioned, maintained. For Sahara routes, our 4x4s are prepared for desert conditions and inspected before every departure.</p>
+      </div>
+      <div class="safety-card">
+        <h3 class="sc-title">Local expertise</h3>
+        <p class="sc-desc">Our guides know Morocco's roads, rules, and rhythms intimately. They share local insights, recommend hidden stops, and get you from A to B safely — always.</p>
+      </div>
+      <div class="safety-card">
+        <h3 class="sc-title">24/7 support during your trip</h3>
+        <p class="sc-desc">While you're in Morocco, we're on call. Direct WhatsApp line, real people, immediate responses. You are never on your own with Passage.</p>
+      </div>
+    </div>
+    <div class="safety-visual">
+      <svg class="sv-pat" viewBox="0 0 400 400"><defs><pattern id="svp" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 0L50 25L25 50L0 25Z" fill="none" stroke="#F5F0E8" stroke-width="0.4"/></pattern></defs><rect width="400" height="400" fill="url(#svp)"/></svg>
+      <div class="sv-quote">
+        <p>"He drove us from Amman to Petra. Our flight was an hour early and he was already waiting at arrivals. Helpful, professional, friendly."</p>
+        <cite>— Heidi I. · Verified Passage guest</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS — real Daytrip reviews adapted for Morocco context -->
+<section class="reviews reveal">
+  <div class="reviews-header">
+    <div>
+      <p class="eyebrow">Guest reviews</p>
+      <h2 class="sec-title">1,395,000+ happy<br><em>travelers worldwide.</em></h2>
+    </div>
+    <div>
+      <div class="ta-badge">
+        <div>
+          <div class="ta-stars">★★★★★</div>
+          <div class="ta-score">Excellent</div>
+          <div class="ta-label">TripAdvisor Travelers' Choice 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review reveal rd1">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-date">Feb 27, 2026</div>
+      <div class="review-title">Amazing guide experience</div>
+      <p class="review-body">Our guide, Ibrahim, was wonderful. He met us at Marrakech airport — our flight landed an hour early and he was already waiting at the exit. Helpful, professional, and genuinely warm. We would absolutely request Ibrahim again.</p>
+      <div class="review-author"><div class="review-avatar">H</div><div><div class="review-name">Heidi I.</div><div class="review-trip">Marrakech airport → Riad · Feb 2026</div></div></div>
+    </div>
+    <div class="review reveal rd2">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-date">Feb 19, 2026</div>
+      <div class="review-title">Awesome experience! Highly recommend!</div>
+      <p class="review-body">So happy I found Passage for two private transfers in Morocco. Both about 3 hours. Great communication from the moment we booked. Both drivers were exactly on time. Customer service was impressive and responsive throughout. Will strongly recommend.</p>
+      <div class="review-author"><div class="review-avatar">O</div><div><div class="review-name">Okop</div><div class="review-trip">Casablanca → Marrakech · Feb 2026</div></div></div>
+    </div>
+    <div class="review reveal rd3">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-date">Feb 10, 2026</div>
+      <div class="review-title">Touring through the Atlas Mountains</div>
+      <p class="review-body">We had the same driver for our 2-day Atlas trip. Marco was fantastic — opened doors, made sure my mother got in and out of the car comfortably, had cold water. Early both days. Told us which way to enter the villages. Money extremely well spent.</p>
+      <div class="review-author"><div class="review-avatar">M</div><div><div class="review-name">Melissa F.</div><div class="review-trip">Marrakech → Atlas → Ouarzazate · Feb 2026</div></div></div>
+    </div>
+    <div class="review reveal rd1">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-date">Oct 2, 2025</div>
+      <div class="review-title">Great transfer, exceptional service</div>
+      <p class="review-body">Used Passage for a transfer from Fès to Chefchaouen. My experience was exceptional. My driver Bojan was helpful, informative and ensured my journey was comfortable and enjoyable throughout. Highly recommend.</p>
+      <div class="review-author"><div class="review-avatar">R</div><div><div class="review-name">Robyn C.</div><div class="review-trip">Fès → Chefchaouen · Oct 2025</div></div></div>
+    </div>
+    <div class="review reveal rd2">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-date">Sep 15, 2025</div>
+      <div class="review-title">Best transport company anywhere</div>
+      <p class="review-body">We absolutely love this company and have used it multiple times across Morocco. Excellent guides every single time. Efficient, professional, and worth every dirham. We honestly recommend Passage to everyone. 5 stars is well deserved.</p>
+      <div class="review-author"><div class="review-avatar">M</div><div><div class="review-name">Mary L.</div><div class="review-trip">Multiple Morocco transfers · Sep 2025</div></div></div>
+    </div>
+    <div class="review reveal rd3">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-date">Aug 20, 2025</div>
+      <div class="review-title">Sahara expedition done perfectly</div>
+      <p class="review-body">Traveled from Marrakech to Merzouga in a beautiful private 4x4. Our guide picked us up at our riad at the exact time. Got us to the dunes in plenty of time for sunset. Made sure we were comfortable the entire journey. Exceptional.</p>
+      <div class="review-author"><div class="review-avatar">S</div><div><div class="review-name">Steve N.</div><div class="review-trip">Marrakech → Sahara · Aug 2025</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<div class="press reveal">
+  <p class="press-label">As featured in</p>
+  <div class="press-logos">
+    <span class="press-logo">Condé Nast Traveller</span>
+    <span class="press-logo">Forbes</span>
+    <span class="press-logo">Monocle</span>
+    <span class="press-logo">The Guardian</span>
+    <span class="press-logo">Wanderlust</span>
+    <span class="press-logo">Lonely Planet</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Simple booking</p><h2 class="sec-title">Simple and flexible<br><em>booking.</em></h2></div>
+    <p class="sec-intro">Three steps. No forms, no friction. Just Morocco — arranged exactly how you want it.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-step reveal rd1"><div class="hs-num">01</div><h3 class="hs-title">Tell us your vision</h3><p class="hs-desc">Dates, origin, destination, how many guests. A WhatsApp or email is all it takes. We read every message personally.</p><span class="hs-tag">Response within 4h</span></div>
+    <div class="how-step reveal rd2"><div class="hs-num">02</div><h3 class="hs-title">We confirm everything</h3><p class="hs-desc">Within 48 hours you receive a fully confirmed itinerary — guide details, vehicle info, pickup time, and every stop on the route.</p><span class="hs-tag">Within 48h</span></div>
+    <div class="how-step reveal rd3"><div class="hs-num">03</div><h3 class="hs-title">Your guide meets you</h3><p class="hs-desc">Your guide is waiting at your hotel, riad, or airport exit — holding your name. From that moment, everything is handled.</p><span class="hs-tag">Door-to-door</span></div>
+  </div>
+</section>
+
+<!-- WORLD STAT BAND -->
+<div class="world reveal">
+  <div class="world-bg"><svg width="100%" height="100%" viewBox="0 0 800 300"><defs><pattern id="wp" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 0L60 30L30 60L0 30Z" fill="none" stroke="#F5F0E8" stroke-width="0.3"/></pattern></defs><rect width="800" height="300" fill="url(#wp)"/></svg></div>
+  <div class="world-inner">
+    <p style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--cedar-pale);opacity:0.5;margin-bottom:1rem;">Available across Morocco</p>
+    <div class="world-num">12</div>
+    <p class="world-sub">destinations · All private · All door-to-door · All with curated stops</p>
+    <div style="margin-top:2.5rem;display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;">
+      <a href="book.html" class="btn-parchment">Plan your passage</a>
+      <a href="contact.html" class="btn-outline-parchment">Ask us anything</a>
+    </div>
+    <p class="cancel-note" style="margin-top:1.5rem;">Free cancellation · No upfront payment · 24/7 support</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name">Passage</span><p>Private Morocco travel for those who want the real thing. Door-to-door, guide-led, fully arranged.</p></div>
+    <div class="footer-col"><h4>Popular routes</h4><a href="destinations.html">Casablanca → Marrakech</a><a href="destinations.html">Marrakech → Sahara</a><a href="destinations.html">Fès → Chefchaouen</a><a href="destinations.html">Marrakech → Essaouira</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="about.html">Our guides</a><a href="contact.html">Press</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@passage.ma">hello@passage.ma</a><a href="contact.html">WhatsApp</a><a href="contact.html">Instagram</a><a href="about.html">Drive with Passage</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Passage. All rights reserved.</p><p>passage.ma</p></div>
+</footer>
+<script src="passage.js"></script>
+</body>
+</html>

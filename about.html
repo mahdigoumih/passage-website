@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Passage</title>
+<link rel="stylesheet" href="passage.css">
+<style>
+.values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.value { background: var(--parchment); padding: 2.5rem 2rem; transition: background 0.3s; }
+.value:hover { background: var(--cedar-faint); }
+.value-num { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; color: var(--cedar); opacity: 0.15; margin-bottom: 1rem; display: block; }
+.value-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--cedar); margin-bottom: 0.75rem; font-weight: 400; }
+.value-desc { font-size: 12px; color: var(--text-muted); line-height: 1.9; }
+
+.story-section { background: var(--parchment); }
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.story-text p { font-size: 14px; color: var(--text-muted); line-height: 2; margin-bottom: 1.5rem; }
+.story-text p:last-child { margin-bottom: 0; }
+.story-visual { background: var(--cedar); aspect-ratio: 4/5; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.story-pattern { position: absolute; inset: 0; opacity: 0.1; }
+.story-quote { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+.story-quote p { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: var(--parchment); line-height: 1.5; }
+.story-quote cite { display: block; margin-top: 1rem; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cedar-pale); opacity: 0.55; font-style: normal; }
+
+.team-section { background: var(--parchment-dark); }
+.team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.team-card { background: var(--parchment-dark); padding: 2.5rem 2rem; }
+.team-avatar { width: 56px; height: 56px; background: var(--cedar); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+.team-initials { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--parchment); font-weight: 300; }
+.team-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--cedar); font-weight: 400; margin-bottom: 3px; }
+.team-role { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cedar-light); margin-bottom: 1rem; }
+.team-bio { font-size: 12px; color: var(--text-muted); line-height: 1.9; }
+
+.stats-band { background: var(--cedar); padding: 5rem 3rem; }
+.stats-inner { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border: 0.5px solid rgba(200,230,220,0.15); }
+.stat-cell { padding: 2.5rem 2rem; border-right: 0.5px solid rgba(200,230,220,0.1); text-align: center; }
+.stat-cell:last-child { border-right: none; }
+.stat-n { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: var(--parchment); display: block; line-height: 1; margin-bottom: 0.5rem; }
+.stat-l { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cedar-pale); opacity: 0.5; }
+
+.faq-section { background: var(--cedar-faint); }
+.faq-list { margin-top: 3rem; border: 0.5px solid var(--cedar-pale); }
+.faq-item { border-bottom: 0.5px solid var(--cedar-pale); }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { width: 100%; text-align: left; background: none; border: none; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 14px; color: var(--cedar); font-weight: 400; transition: background 0.2s; }
+.faq-q:hover { background: rgba(26,92,72,0.04); }
+.faq-icon { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.3s; }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-a.open { max-height: 200px; }
+.faq-a p { padding: 0 2rem 1.5rem; font-size: 13px; color: var(--text-muted); line-height: 1.9; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="index.html">
+    <svg width="20" height="20" viewBox="0 0 56 56" fill="none">
+      <path class="np" d="M8 48 L28 8 L48 48" stroke="#F5F0E8" stroke-width="1.4" fill="none"/>
+      <path class="na" d="M16 34 L40 34" stroke="#C8E6DC" stroke-width="2.5"/>
+      <circle class="nd" cx="28" cy="8" r="3" fill="#C8E6DC"/>
+    </svg>
+    <span class="nav-wm">Passage</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta">Plan your trip</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-pattern">
+    <svg width="100%" height="100%" viewBox="0 0 900 500"><defs><pattern id="zp" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="80" height="80" fill="none" stroke="#F5F0E8" stroke-width="0.35"/><rect x="20" y="20" width="40" height="40" fill="none" stroke="#F5F0E8" stroke-width="0.35" transform="rotate(45 40 40)"/></pattern></defs><rect width="900" height="500" fill="url(#zp)"/></svg>
+  </div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Our story</p>
+    <h1 class="page-title">Built on<br><em>real presence.</em></h1>
+    <p class="page-sub">Passage was born from years of living in Morocco — learning which doors open, which guides truly know, and what the guidebooks always miss.</p>
+  </div>
+</div>
+
+<section class="story-section reveal">
+  <div class="story-grid">
+    <div class="story-text">
+      <p class="eyebrow">Who we are</p>
+      <h2 class="sec-title" style="margin-bottom:2rem;">Not a platform.<br><em>A presence.</em></h2>
+      <p>Passage isn't a booking engine or a marketplace. It's a small, dedicated team of people who live in Morocco, travel Morocco constantly, and have spent years building relationships with the guides, riad owners, and drivers who make exceptional experiences possible.</p>
+      <p>We exist because we believe that the most extraordinary travel experiences can't be discovered through an algorithm. They're earned through time, trust, and genuine curiosity about a place.</p>
+      <p>Every itinerary we build is built by a human, for a human. We don't do templates. We don't do groups. We don't do obvious.</p>
+      <a href="how-it-works.html" class="btn-outline-cedar" style="margin-top:1.5rem;">See how we work</a>
+    </div>
+    <div class="story-visual">
+      <svg class="story-pattern" viewBox="0 0 400 500"><defs><pattern id="sp" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 0L50 25L25 50L0 25Z" fill="none" stroke="#F5F0E8" stroke-width="0.4"/></pattern></defs><rect width="400" height="500" fill="url(#sp)"/></svg>
+      <div class="story-quote">
+        <p>"Morocco reveals itself slowly. We know exactly where to wait."</p>
+        <cite>— The Passage philosophy</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band reveal">
+  <div class="stats-inner">
+    <div class="stat-cell"><span class="stat-n">500+</span><span class="stat-l">Journeys crafted</span></div>
+    <div class="stat-cell"><span class="stat-n">12</span><span class="stat-l">Destinations covered</span></div>
+    <div class="stat-cell"><span class="stat-n">48</span><span class="stat-l">Vetted local partners</span></div>
+    <div class="stat-cell"><span class="stat-n">5★</span><span class="stat-l">Average guest rating</span></div>
+  </div>
+</div>
+
+<section class="story-section reveal" style="background:var(--parchment-dark);">
+  <p class="eyebrow">Our values</p>
+  <h2 class="sec-title">What we stand for.</h2>
+  <div class="values-grid">
+    <div class="value reveal rd1"><span class="value-num">I</span><h3 class="value-title">Radical authenticity</h3><p class="value-desc">We only recommend places we've been ourselves. If we wouldn't stay there, you won't either. No commissions influence our choices.</p></div>
+    <div class="value reveal rd2"><span class="value-num">II</span><h3 class="value-title">Total privacy</h3><p class="value-desc">Every experience is yours alone. No shared tours, no strangers, no schedules that belong to anyone but you.</p></div>
+    <div class="value reveal rd3"><span class="value-num">III</span><h3 class="value-title">Genuine relationship</h3><p class="value-desc">We work with the same guides and partners year after year. Trust is built over time — and you feel it the moment you arrive.</p></div>
+    <div class="value reveal rd1"><span class="value-num">IV</span><h3 class="value-title">Deep knowledge</h3><p class="value-desc">Our team has collectively spent decades in Morocco. We know the history, the language, the back roads, and the people who matter.</p></div>
+    <div class="value reveal rd2"><span class="value-num">V</span><h3 class="value-title">Responsible travel</h3><p class="value-desc">We work exclusively with local businesses, pay fair wages, and avoid tourism that exploits communities or the land.</p></div>
+    <div class="value reveal rd3"><span class="value-num">VI</span><h3 class="value-title">Effortless experience</h3><p class="value-desc">Your job is to be present. Our job is to make sure nothing interrupts that. One contact, zero gaps, always on.</p></div>
+  </div>
+</section>
+
+<section class="team-section reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">The team</p><h2 class="sec-title">The people behind<br><em>your passage.</em></h2></div>
+    <p class="sec-intro">A small team. An enormous amount of time spent in Morocco.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal rd1">
+      <div class="team-avatar"><span class="team-initials">MB</span></div>
+      <div class="team-name">Mahdi Benali</div>
+      <div class="team-role">Founder & CEO</div>
+      <p class="team-bio">Born in Casablanca, built his first company at 24. Passage grew from a simple frustration: why was it so hard for visitors to experience Morocco the way Moroccans know it?</p>
+    </div>
+    <div class="team-card reveal rd2">
+      <div class="team-avatar" style="background:var(--cedar-mid);"><span class="team-initials">SA</span></div>
+      <div class="team-name">Sara Alami</div>
+      <div class="team-role">Head of Experiences</div>
+      <p class="team-bio">Former archaeologist turned travel curator. She has spent 12 years mapping Morocco's hidden sites, and personally vets every experience on the platform.</p>
+    </div>
+    <div class="team-card reveal rd3">
+      <div class="team-avatar" style="background:var(--cedar-deep);"><span class="team-initials">YO</span></div>
+      <div class="team-name">Youssef Oujda</div>
+      <div class="team-role">Lead Guide — South</div>
+      <p class="team-bio">Raised in the shadow of the Atlas Mountains. Youssef has guided in the Sahara for 15 years and speaks five languages. He is the best in the business.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">FAQ</p><h2 class="sec-title">Frequently asked<br><em>questions.</em></h2></div>
+    <p class="sec-intro">Everything you need to know before reaching out.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How far in advance should I book?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>We recommend 5–7 days minimum, and 2–3 weeks for Sahara trips or peak season (March–May, October–November). We can often accommodate last-minute requests — just ask.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What is your cancellation policy?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>Free cancellation up to 48 hours before your first service. We understand that travel plans change — flexibility is built into everything we do.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you work with solo travelers?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>Absolutely. Many of our most interesting guests travel solo. Everything is private regardless — it's just you and your guide, which makes for extraordinary conversations and total flexibility.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can you handle families with children?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>Yes — we design family itineraries that balance cultural depth with practical considerations (pace, food, comfort). Morocco is an extraordinary destination for children when experienced well.</p></div></div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <div class="cta-band-bg"><svg width="100%" height="100%" viewBox="0 0 800 500"><defs><pattern id="cp" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 0L70 35L35 70L0 35Z" fill="none" stroke="#F5F0E8" stroke-width="0.3"/></pattern></defs><rect width="800" height="500" fill="url(#cp)"/></svg></div>
+  <div class="cta-band-inner">
+    <h2>Ready to go<br><em>deeper?</em></h2>
+    <p>Tell us when. We'll handle the rest.</p>
+    <div class="cta-band-btns">
+      <a href="book.html" class="btn-cedar" style="background:var(--cedar-light);">Plan your passage</a>
+      <a href="contact.html" class="btn-outline-parchment">Get in touch</a>
+    </div>
+    <p class="cancel-note">Free cancellation · No upfront payment · Response within 4h</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name">Passage</span><p>Curated Morocco travel for those who want the real thing. Private, precise, unforgettable.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="destinations.html">Marrakech</a><a href="destinations.html">Fès</a><a href="destinations.html">Sahara</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="about.html">Our guides</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@passage.ma">hello@passage.ma</a><a href="contact.html">WhatsApp</a><a href="contact.html">Instagram</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Passage. All rights reserved.</p><p>passage.ma</p></div>
+</footer>
+<script src="passage.js"></script>
+</body>
+</html>
